@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Privacy Policy - SiteSearch-Solo</title>
+    <title>Privacy Policy / プライバシーポリシー - SiteSearch-Solo</title>
     <style>
       :root {
         --md-sys-color-primary: #0061a4;
@@ -37,23 +37,215 @@
   </head>
   <body>
     <main>
-      <h1>プライバシーポリシー</h1>
-      <p>SiteSearch-Solo（以下「本拡張機能」）は、ユーザーのプライバシーを最優先に考えて設計されています。</p>
+      <h1>Privacy Policy / プライバシーポリシー</h1>
+      <p>
+        Extension: SiteSearch-Solo<br />
+        Last updated: 2026-12-20<br />
+        Developer: masanori-satake<br />
+        Privacy: 100% Local / 完全ローカル
+      </p>
 
-      <h2>データの収集と利用</h2>
-      <p>本拡張機能は、ユーザーが設定した検索キーワード、URL、および利用統計情報を外部サーバーに送信することはありません。すべての設定データは、ブラウザのローカルストレージ（chrome.storage.local）にのみ保存されます。</p>
+      <h2>English</h2>
 
-      <h2>権限の利用</h2>
-      <p>本拡張機能は、以下の権限を利用しますが、これらはすべてローカルでの機能提供のためにのみ使用されます：</p>
+      <h3>1. Basic policy</h3>
+      <p>
+        The developer does not collect user data through this extension.
+        There is no telemetry, analytics, tracking, advertising, or crash
+        reporting, and there is no developer-operated server that receives
+        your data.
+      </p>
+
+      <h3>2. Data handled and where it is stored</h3>
+      <p>
+        The search engines you register (keyword, name, URL template, and
+        an optional regular-expression pattern) are stored only in
+        <code>chrome.storage.local</code> in your browser. They are not
+        synced through <code>chrome.storage.sync</code>, and no IndexedDB
+        database is used. Text you select on a web page and queries you
+        type in the omnibox are handled in memory only, to decide which
+        context-menu entries to show and to build the search URL; the
+        extension does not store them. Export writes your registered
+        engines to a JSON file only when you choose to export, and import
+        reads only the file you choose.
+      </p>
+
+      <h3>3. External transmission</h3>
+      <p>
+        The extension itself makes no network requests: it contains no
+        <code>fetch</code>, <code>XMLHttpRequest</code>, or WebSocket
+        communication, and it sends nothing to the developer. The one
+        outward step is the search you start yourself. When you pick a
+        registered engine from the context menu, or run a search from the
+        omnibox, the extension opens a new tab at that engine's registered
+        URL template with <code>%s</code> replaced by your selected or
+        typed query (URL-encoded). Your query is therefore included in
+        the URL — in the query string or the path, depending on the
+        template you registered — and is sent to that destination as an
+        ordinary browser navigation. That destination is a site you
+        registered yourself, and its own privacy policy applies to what
+        it receives and logs. If a template contains no <code>%s</code>,
+        the query is not included in the opened URL.
+      </p>
+
+      <h3>4. Permissions and why they are used</h3>
       <ul>
-        <li><strong>storage</strong>: 検索設定を保存するために使用します。</li>
-        <li><strong>contextMenus</strong>: テキスト選択時の右クリックメニューを表示するために使用します。</li>
+        <li>
+          <strong>storage</strong>: to save your registered search engines
+          in <code>chrome.storage.local</code>.
+        </li>
+        <li>
+          <strong>contextMenus</strong>: to show the registered engines in
+          the right-click menu when text is selected.
+        </li>
+        <li>
+          <strong>Content script on all URLs</strong>
+          (<code>&lt;all_urls&gt;</code>): to notice the text you select
+          on a web page (on mouse-up) and pass that selection to the
+          extension's background worker inside your browser, so the
+          context menu can put pattern-matching engines first. The
+          selection is not stored or sent anywhere by this step.
+        </li>
+        <li>
+          <strong>Omnibox keyword <code>s</code></strong>: to start a
+          registered search from the address bar.
+        </li>
       </ul>
 
-      <h2>サードパーティへの提供</h2>
-      <p>本拡張機能がユーザーのデータを第三者に提供することはありません。</p>
+      <h3>5. Retention and deletion</h3>
+      <p>
+        Registered engines stay in <code>chrome.storage.local</code> until
+        you delete them on the options page, uninstall the extension, or
+        clear the extension's data in your browser. Because nothing is
+        synced, there is no synced copy to delete. JSON files you export
+        are under your own control; delete them yourself when you no
+        longer need them.
+      </p>
 
-      <a href="index.html">トップページに戻る</a>
+      <h3>6. Disclosure to third parties</h3>
+      <p>
+        The developer does not provide, sell, or share your data with any
+        third party. The only data that leaves your browser is the query
+        in the search URL described in section 3, which goes directly to
+        the destination you registered, only when you start that search.
+      </p>
+
+      <h3>7. Changes to this policy</h3>
+      <p>
+        If this policy changes, the updated text will be published on this
+        page and the last-updated date above will be revised.
+      </p>
+
+      <h3>8. Contact</h3>
+      <p>
+        For questions, please use the
+        <a href="https://github.com/masanori-satake/SiteSearch-Solo/issues"
+          >GitHub repository issues</a
+        >.
+      </p>
+
+      <hr />
+
+      <h2>日本語</h2>
+
+      <h3>1. 基本方針</h3>
+      <p>
+        開発者は、本拡張機能を通じてユーザーデータを収集しません。
+        テレメトリ、アクセス解析、追跡、広告、クラッシュレポート送信は
+        一切なく、データを受け取る開発者運営のサーバーもありません。
+      </p>
+
+      <h3>2. 扱うデータと保存場所</h3>
+      <p>
+        登録した検索エンジン（キーワード、名前、URL テンプレート、
+        任意の正規表現パターン）は、ブラウザ内の
+        <code>chrome.storage.local</code> にのみ保存されます。
+        <code>chrome.storage.sync</code> による同期は行わず、IndexedDB
+        も使用しません。Web ページで選択したテキストと、アドレスバー
+        （オムニボックス）に入力した検索語句は、右クリックメニューの
+        表示内容の判定と検索 URL の組み立てのためにメモリ上でのみ扱い、
+        本拡張機能が保存することはありません。書き出しは、利用者が
+        選んだときに登録済みエンジンを JSON ファイルへ書き出すだけで、
+        読み込みは利用者が選んだファイルだけを読みます。
+      </p>
+
+      <h3>3. 外部送信</h3>
+      <p>
+        本拡張機能自体はネットワーク通信を行いません。
+        <code>fetch</code>、<code>XMLHttpRequest</code>、WebSocket
+        による通信は含まれておらず、開発者へ送られるものもありません。
+        外へ出る唯一の動きは、利用者自身が始める検索です。右クリック
+        メニューで登録済みエンジンを選ぶか、アドレスバーから検索を
+        実行すると、登録した URL テンプレートの <code>%s</code> を
+        選択したテキストまたは入力した検索語句（URL エンコード済み）で
+        置き換えた URL が新しいタブで開きます。そのため検索語句は URL
+        の中（登録したテンプレートに応じて、クエリ文字列またはパス）に
+        含まれ、通常のブラウザ遷移としてその検索先へ送られます。
+        検索先は利用者自身が登録したサイトであり、受け取った内容や
+        ログの扱いには、そのサイト自身のプライバシーポリシーが
+        適用されます。テンプレートに <code>%s</code> が無い場合、
+        検索語句は開く URL に含まれません。
+      </p>
+
+      <h3>4. 権限の利用目的</h3>
+      <ul>
+        <li>
+          <strong>storage</strong>:
+          登録した検索エンジンを <code>chrome.storage.local</code>
+          に保存するため。
+        </li>
+        <li>
+          <strong>contextMenus</strong>:
+          テキスト選択時に、登録済みエンジンを右クリックメニューへ
+          表示するため。
+        </li>
+        <li>
+          <strong>全 URL へのコンテンツスクリプト</strong>
+          （<code>&lt;all_urls&gt;</code>）:
+          Web ページで選択したテキストを（マウスボタンを離した時点で）
+          検知し、ブラウザ内で本拡張機能のバックグラウンドワーカーへ
+          渡して、パターンに合うエンジンを右クリックメニューの先頭に
+          並べるため。この受け渡しで選択テキストが保存されたり外部へ
+          送られたりすることはありません。
+        </li>
+        <li>
+          <strong>オムニボックスのキーワード <code>s</code></strong>:
+          アドレスバーから登録済み検索を開始するため。
+        </li>
+      </ul>
+
+      <h3>5. 保持と削除</h3>
+      <p>
+        登録したエンジンは、設定画面で削除するか、本拡張機能を
+        アンインストールするか、ブラウザで本拡張機能のデータを
+        消去するまで、<code>chrome.storage.local</code> に残ります。
+        同期は行わないため、同期先のコピーを消す必要はありません。
+        書き出した JSON ファイルは利用者自身の管理下にあるため、
+        不要になったらご自身で削除してください。
+      </p>
+
+      <h3>6. 第三者提供</h3>
+      <p>
+        開発者がユーザーデータを第三者へ提供・販売・共有することは
+        ありません。ブラウザの外へ出るのは、第3節で述べた検索 URL
+        中の検索語句だけで、利用者がその検索を開始したときに、
+        登録した検索先へ直接送られます。
+      </p>
+
+      <h3>7. ポリシーの変更</h3>
+      <p>
+        本ポリシーを変更する場合は、本ページの本文を更新し、
+        冒頭の最終更新日を改めます。
+      </p>
+
+      <h3>8. 問い合わせ</h3>
+      <p>
+        お問い合わせは、<a
+          href="https://github.com/masanori-satake/SiteSearch-Solo/issues"
+          >GitHub リポジトリの Issue</a
+        >よりお願いいたします。
+      </p>
+
+      <p><a href="index.html">Back to home / トップページに戻る</a></p>
     </main>
     <footer>
       <p>&copy; 2026 SiteSearch-Solo</p>
