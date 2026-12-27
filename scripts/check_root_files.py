@@ -12,6 +12,7 @@ ALLOWED_FILES = {
     ".markdownlint.json",
     "jest.config.js",
     "playwright.config.js",
+    "osv-scanner.toml",
 }
 
 ALLOWED_DIRS = {
