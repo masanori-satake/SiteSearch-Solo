@@ -15,4 +15,12 @@ module.exports = [
       },
     },
   },
+  {
+    // 拡張機能とWebページのスクリプトは通常の <script> として読まれるため、
+    // CommonJSのトップレベルreturnを許容しない。
+    files: ["projects/**/*.js"],
+    languageOptions: {
+      sourceType: "script",
+    },
+  },
 ];
