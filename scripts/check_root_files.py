@@ -11,6 +11,7 @@ ALLOWED_FILES = {
     "SECURITY.md",
     ".markdownlint.json",
     "jest.config.js",
+    "eslint.config.js",
     "playwright.config.js",
     "osv-scanner.toml",
 }
