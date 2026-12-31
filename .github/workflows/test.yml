@@ -12,6 +12,7 @@ on:
       - 'package-lock.json'
       - 'jest.config.js'
       - 'playwright.config.js'
+      - '.github/workflows/test.yml'
   workflow_dispatch:
 
 env:
@@ -20,7 +21,7 @@ env:
 jobs:
   test:
     name: ユニット & E2E テスト (Unit & E2E Test)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
